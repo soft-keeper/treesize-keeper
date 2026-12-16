@@ -1,0 +1,57 @@
+<Window x:Class="TreesizeKeeper.Dialogs.AboutWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="关于 — TreesizeKeeper"
+        Width="520" Height="612" ResizeMode="NoResize"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="White" Foreground="{StaticResource BrushText}"
+        FontFamily="Segoe UI, Microsoft YaHei UI" FontSize="13"
+        TextOptions.TextFormattingMode="Display" UseLayoutRounding="True" SnapsToDevicePixels="True">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <Border Grid.Row="0" Background="#F4F9FE" BorderBrush="#E1E7ED" BorderThickness="0,0,0,1" Padding="26,22">
+            <StackPanel Orientation="Horizontal">
+                <Image Source="../Assets/app.png" Width="70" Height="70" RenderOptions.BitmapScalingMode="HighQuality" VerticalAlignment="Center" />
+                <StackPanel Margin="18,0,0,0" VerticalAlignment="Center">
+                    <TextBlock Text="TreesizeKeeper" FontSize="24" FontWeight="SemiBold" Foreground="#152A3F" />
+                    <TextBlock Text="版本 1.2.0 · 面向 Windows 的磁盘空间分析器" FontSize="12.5" Foreground="#5D7083" Margin="0,6,0,0" />
+                    <TextBlock Text="原生 WPF · .NET Framework 4.8 · 离线运行" FontSize="11.5" Foreground="#7E8C9A" Margin="0,4,0,0" />
+                </StackPanel>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="1" Margin="26,18,26,8">
+            <TextBlock Text="这个软件能做什么" FontSize="13.5" FontWeight="SemiBold" Foreground="#22364B" Margin="0,0,0,8" />
+            <TextBlock Foreground="#3D4B5A" FontSize="12.5" LineHeight="22" TextWrapping="Wrap"
+                       Text="• 通过 Win32 高速枚举本地、可移动与网络驱动器，统计逻辑大小、已分配空间、文件与文件夹数量。&#x0a;• 以树形表格展示目录结构，名称栏与百分比列内置占比条形图，支持任意列排序。&#x0a;• 支持多目录同时扫描、名称筛选、排除规则、隐藏/系统文件开关、CSV / JSON 导出。&#x0a;• 支持在资源管理器中定位、查看属性、复制路径以及安全删除到回收站。" />
+
+            <Border Background="#F2F8FE" BorderBrush="#D3E4F4" BorderThickness="1" CornerRadius="4" Padding="12,9" Margin="0,14,0,0">
+                <StackPanel>
+                    <TextBlock Margin="0,0,0,0" FontSize="12.5" Foreground="#3D4B5A">
+                        <Run Text="项目主页：" /><Hyperlink NavigateUri="https://github.com/soft-keeper/treesize-keeper" RequestNavigate="Link_RequestNavigate"
+                                                              Foreground="#1E6FC4" ToolTip="在浏览器中打开 https://github.com/soft-keeper/treesize-keeper">https://github.com/soft-keeper/treesize-keeper</Hyperlink>
+                    </TextBlock>
+                    <TextBlock Margin="0,5,0,0" FontSize="12.5" Foreground="#3D4B5A">
+                        <Run Text="问题反馈：" /><Hyperlink NavigateUri="https://github.com/soft-keeper/treesize-keeper/issues" RequestNavigate="Link_RequestNavigate"
+                                                              Foreground="#1E6FC4" ToolTip="在浏览器中打开 https://github.com/soft-keeper/treesize-keeper/issues">https://github.com/soft-keeper/treesize-keeper/issues</Hyperlink>
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <Border Background="#F6F8FA" BorderBrush="#E2E7EC" BorderThickness="1" CornerRadius="4" Padding="12,9" Margin="0,12,0,0">
+                <TextBlock Foreground="#64707D" FontSize="11.5" LineHeight="19" TextWrapping="Wrap"
+                           Text="说明：本软件是独立实现的复刻版本，与 JAM Software 无任何关联。TreeSize 是 JAM Software 的商标；本软件不包含其任何代码或资源。" />
+            </Border>
+        </StackPanel>
+
+        <Border Grid.Row="2" Background="#F7F9FB" BorderBrush="#E1E6EB" BorderThickness="0,1,0,0" Padding="20,11">
+            <Button HorizontalAlignment="Right" Style="{StaticResource PrimaryButtonStyle}" Content="确定" IsDefault="True" IsCancel="True" Click="Close_Click" />
+        </Border>
+    </Grid>
+</Window>

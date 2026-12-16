@@ -1,0 +1,38 @@
+# Normalize text files to LF in the repository; Windows-only scripts stay CRLF on checkout.
+* text=auto eol=lf
+
+# Batch scripts are sensitive to line endings for cmd.exe labels/blocks.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+*.ps1 text eol=crlf
+
+# Source / config text
+*.cs     text diff=csharp
+*.xaml   text
+*.csproj text diff=xml
+*.props  text diff=xml
+*.targets text diff=xml
+*.config text
+*.manifest text
+*.json   text
+*.md     text
+*.py     text
+*.gitignore   text
+*.gitattributes text
+*.editorconfig text
+
+# Binary artifacts and assets
+*.exe   binary
+*.dll   binary
+*.pdb   binary
+*.ico   binary
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.zip   binary
+*.pfx   binary
+*.cer   binary
+
+# Keep VS-generated files out of diffs/merges (also ignored by .gitignore)
+*.designer.cs linguist-generated=true

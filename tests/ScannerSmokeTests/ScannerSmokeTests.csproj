@@ -1,0 +1,30 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net48</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
+    <UseWPF>true</UseWPF>
+    <AssemblyName>ScannerSmokeTests</AssemblyName>
+    <RootNamespace>ScannerSmokeTests</RootNamespace>
+    <PlatformTarget>AnyCPU</PlatformTarget>
+    <Prefer32Bit>false</Prefer32Bit>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="..\..\src\TreesizeKeeper\Models\ScanNode.cs" Link="Models\ScanNode.cs" />
+    <Compile Include="..\..\src\TreesizeKeeper\Models\ScanResult.cs" Link="Models\ScanResult.cs" />
+    <Compile Include="..\..\src\TreesizeKeeper\Models\ScanOptions.cs" Link="Models\ScanOptions.cs" />
+    <Compile Include="..\..\src\TreesizeKeeper\Models\TreeSortState.cs" Link="Models\TreeSortState.cs" />
+    <Compile Include="..\..\src\TreesizeKeeper\Services\NativeMethods.cs" Link="Services\NativeMethods.cs" />
+    <Compile Include="..\..\src\TreesizeKeeper\Services\PathUtil.cs" Link="Services\PathUtil.cs" />
+    <Compile Include="..\..\src\TreesizeKeeper\Services\FormatUtil.cs" Link="Services\FormatUtil.cs" />
+    <Compile Include="..\..\src\TreesizeKeeper\Services\VolumeInfo.cs" Link="Services\VolumeInfo.cs" />
+    <Compile Include="..\..\src\TreesizeKeeper\Services\ExclusionMatcher.cs" Link="Services\ExclusionMatcher.cs" />
+    <Compile Include="..\..\src\TreesizeKeeper\Services\FileScanner.cs" Link="Services\FileScanner.cs" />
+    <Compile Include="..\..\src\TreesizeKeeper\Services\JsonUtil.cs" Link="Services\JsonUtil.cs" />
+    <Compile Include="..\..\src\TreesizeKeeper\Services\ShellIcons.cs" Link="Services\ShellIcons.cs" />
+    <Compile Include="..\..\src\TreesizeKeeper\Services\Exporter.cs" Link="Services\Exporter.cs" />
+    <Compile Include="..\..\src\TreesizeKeeper\Models\RowVM.cs" Link="Models\RowVM.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,68 @@
+# ============================================================
+# Build results (MSBuild / dotnet build, any project)
+# ============================================================
+[Bb]in/
+[Oo]bj/
+# NOTE: dist/ contains the published, ready-to-run deliverable
+#       (TreesizeKeeper.exe + .exe.config) and is tracked on purpose.
+
+# ============================================================
+# Visual Studio / Rider / VS Code (local user state)
+# ============================================================
+.vs/
+.idea/
+*.suo
+*.sln.docstates
+*.user
+*.userosscache
+*.userprefs
+*.rsuser
+*.VC.db
+*.VC.VC.opendb
+*.DotSettings.user
+_ReSharper*/
+*.[Rr]e[Ss]harper
+*.sln.iml
+
+# ============================================================
+# Test / coverage artifacts
+# ============================================================
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage*.json
+coverage*.xml
+coverage*.info
+
+# ============================================================
+# Logs, crash dumps and temporary files
+# ============================================================
+*.log
+*.tmp
+*.temp
+*.bak
+*.orig
+*.swp
+*~
+*.dmp
+error.log
+
+# ============================================================
+# Python (tests/create_testdata.py)
+# ============================================================
+__pycache__/
+*.py[cod]
+*.pyd
+.venv/
+venv/
+.pytest_cache/
+
+# ============================================================
+# OS junk
+# ============================================================
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+.DS_Store

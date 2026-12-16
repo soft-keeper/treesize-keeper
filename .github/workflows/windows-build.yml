@@ -1,0 +1,98 @@
+name: Windows Build
+
+on:
+  push:
+    branches: [main]
+    tags:
+      - 'v*'
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-windows:
+    name: Build Windows (exe + installer)
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '5.0.x'
+
+      - name: Build application
+        shell: cmd
+        run: call build.bat
+
+      - name: Run smoke tests
+        shell: pwsh
+        run: |
+          $testData = Join-Path $env:RUNNER_TEMP 'ts_testdata'
+          if (Test-Path $testData) { Remove-Item $testData -Recurse -Force }
+          python tests\create_testdata.py $testData
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          dotnet run --project tests\ScannerSmokeTests -c Release -- $testData
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          Remove-Item $testData -Recurse -Force
+
+      - name: Install Inno Setup
+        shell: pwsh
+        run: |
+          $candidates = @(
+            "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe",
+            "$env:ProgramFiles\Inno Setup 6\ISCC.exe",
+            "$env:LOCALAPPDATA\Programs\Inno Setup 6\ISCC.exe"
+          )
+          $hasIscc = [bool]($candidates | Where-Object { Test-Path $_ }) -or [bool](Get-Command iscc.exe -ErrorAction SilentlyContinue)
+          if (-not $hasIscc) {
+            choco install innosetup --no-progress -y
+            if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          }
+
+      - name: Build signed installer with test certificate
+        shell: cmd
+        run: call build-installer.bat
+
+      - name: Verify build outputs
+        shell: pwsh
+        run: |
+          $required = @(
+            'dist\TreesizeKeeper.exe',
+            'dist\TreesizeKeeper.exe.config'
+          )
+          foreach ($file in $required) {
+            if (-not (Test-Path $file)) { throw "Missing build output: $file" }
+          }
+          $setup = Get-ChildItem 'dist\TreesizeKeeper-Setup-*.exe' -ErrorAction SilentlyContinue | Select-Object -First 1
+          if (-not $setup) { throw 'Missing installer output in dist\' }
+          $version = (Get-Item 'dist\TreesizeKeeper.exe').VersionInfo.FileVersion
+          Write-Host "TreesizeKeeper FileVersion: $version"
+          Write-Host "Installer: $($setup.Name) ($($setup.Length) bytes)"
+
+      - name: Upload Windows artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: TreesizeKeeper-windows
+          if-no-files-found: error
+          path: |
+            dist/TreesizeKeeper.exe
+            dist/TreesizeKeeper.exe.config
+            dist/TreesizeKeeper-Setup-*.exe
+
+      - name: Publish GitHub Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            dist/TreesizeKeeper.exe
+            dist/TreesizeKeeper.exe.config
+            dist/TreesizeKeeper-Setup-*.exe
+          generate_release_notes: true
